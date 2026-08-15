@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daisy Diaz — Creative Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+   <a href="#" class="logo">
+      <img src="images/daisy diaz.png" alt="logo" class="logo-img"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#work" class="active">Work</a></li>
+      <li><a href="#services">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div id="redGlow"></div>
+    <canvas id="grainCanvas"></canvas>
+    <div class="hero-content">
+      <p class="hero-tag reveal">Graphic · Motion · Web Design</p>
+      <h1 class="hero-title reveal reveal-delay-1">
+        <span>Creative</span>
+        <span>Designer.</span>
+      </h1>
+      <div class="hero-btns reveal reveal-delay-2">
+        <a href="#work" class="btn-primary">
+          View Work
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="2" y1="7" x2="12" y2="7"/>
+            <polyline points="7,2 12,7 7,12"/>
+          </svg>
+        </a>
+        <a href="contact.html" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="section-header reveal">
+      <h2 class="section-title">Selected Work</h2>
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="graphic">Graphic</button>
+        <button class="filter-tab" data-filter="motion">Motion</button>
+        <button class="filter-tab" data-filter="web">Web</button>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <!-- Card 1: Graphic (wide) -->
+      <div class="card reveal" data-category="graphic"
+        data-overview="This packaging rebrand combines a vintage aesthetic, soft watercolor textures, and cultural elements rooted in Japanese tradition. At the center is a gracefully posed tsuru (crane), hand-illustrated from a reference photo, symbolizing peace and elegance, qualities that align with the calming nature of tea. A vintage fan-like pattern inspired by traditional Japanese design and a cut-out resembling clouds behind the sun give the brand a unique, memorable look."
+        data-role="Brand Designer & Illustrator"
+        data-tools="Illustrator, Photoshop, Procreate"
+        data-outcome="Delivered print-ready files with brand-consistent typography and layout.">
+        <div class="card-bg"></div>
+        <div class="card-shape">
+          <img src="images/tt.png" alt="Project preview" class="card-img" />
+          <rect x="10" y="10" width="100" height="140" stroke="white" stroke-width="1"/>
+          <rect x="70" y="30" width="100" height="100" stroke="white" stroke-width="1"/>
+          <circle cx="190" cy="90" r="52" stroke="white" stroke-width="1"/>
+          <line x1="10" y1="80" x2="250" y2="80" stroke="white" stroke-width=".5"/>
+        </div>
+        <div class="card-info">
+          <p class="card-title">Packaging</p>
+        </div>
+        <div class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.5">
+            <line x1="2" y1="7" x2="12" y2="7"/>
+            <polyline points="7,2 12,7 7,12"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 2: Motion -->
+      <div class="card reveal reveal-delay-1" data-category="motion"
+        data-overview="A music video for Alocasia, a Chicana producer blending global club sounds across Reggaeton, Baile Funk, Trance, and Ambient. The video follows a dancer walking through an empty lot, discovering a vintage TV, and inserting a VHS tape that transports them into a surreal collage world. This dimension made up of layered collages and various rooms, before returning them back to reality. The visual language draws from the SoCal Chicano rave scene of the early 90s, with a lo-fi 16mm/MiniDV aesthetic, heavy film grain, and a retro-trip tone reminiscent of late 80s video game sequences."
+        data-role="Director, Producer & Editor"
+        data-tools="Premiere Pro, After Effects, Professional Camera"
+        data-outcome="A polished video that communicates versatility in motion and storytelling."
+        data-video="images/Diaz_9A_final.mp4">
+        <div class="card-bg"></div>
+        <div class="card-shape">
+          <img src="images/music video.png" alt="Project preview" class="card-img" />
+        </div>
+        <div class="card-info">
+          <p class="card-title">Motion Graphic</p>
+          <p class="card-desc" hidden>Music Video</p>
+        </div>
+        <div class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.5">
+            <line x1="2" y1="7" x2="12" y2="7"/>
+            <polyline points="7,2 12,7 7,12"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 3: Web -->
+      <div class="card reveal reveal-delay-2" data-category="web"
+        data-overview="Designed and developed a fully responsive website for a client. The site includes a lead intake form with multi-step business qualification questions, a pricing section, how-it-works breakdown, and customer testimonial all built to convert visitors into clients."
+        data-role="UI/UX Designer & Web Developer"
+        data-tools="CodeSandBox.io, HTML, CSS, Bootstrap"
+        data-outcome="A live, launch-ready site with a clean on-brand visual identity, mobile-responsive layout, and an intuitive user flow guiding visitors from landing to inquiry submission.">
+        <div class="card-bg"></div>
+        <div class="card-shape">
+          <img src="images/ariannas site.png" alt="Project preview" class="card-img" />
+        </div>
+        <div class="card-info">
+          <p class="card-title">Website</p>
+          <p class="card-desc" hidden>Pacific Fern Bookkeeping</p>
+        </div>
+        <div class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.5">
+            <line x1="2" y1="7" x2="12" y2="7"/>
+            <polyline points="7,2 12,7 7,12"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 4: Graphic Poster -->
+      <div class="card reveal reveal-delay-1" data-category="graphic"
+        data-overview="A series of event flyers created during my role as Design and Content Specialist, combining illustrative art inspired visuals with the department's branded typography. Each design was tailored to its specific event while maintaining a cohesive visual identity across the series."
+        data-role="Design & Content Specialist"
+        data-tools="Illustrator"
+        data-outcome="High impact, print ready designs, that drove event awareness and attendance.">
+        <div class="card-bg"></div>
+        <div class="card-shape">
+          <img src="images/flyers.png" alt="Project preview" class="card-img" />
+        </div>
+        <div class="card-info">
+          <p class="card-title">Graphic Design</p>
+          <p class="card-desc" hidden>NYAP Event Flyers</p>
+        </div>
+        <div class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.5">
+            <line x1="2" y1="7" x2="12" y2="7"/>
+            <polyline points="7,2 12,7 7,12"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 5: Motion Animation -->
+      <div class="card reveal reveal-delay-2" data-category="motion"
+        data-overview="A mixed-media animation created for Mission St Medics, a nonprofit, to promote their tear gas safety and wheat pasting seminar. The piece blends original illustrations with video footage to create a dynamic, layered visual that captured the organization's community driven spirit."
+        data-role="Motion Designer & Animator"
+        data-tools="After Effects, Illustrator"
+        data-outcome="Delivered a polished PSA style animation used across social media and event promotion, to drive awareness and attendance for the seminar."
+        data-video="images/Mission_St_Medics_compressed.mp4">
+        <div class="card-bg"></div>
+        <div class="card-shape">
+          <img src="images/mission st medics.png" alt="Project preview" class="card-img" />
+        </div>
+        <div class="card-info">
+          <p class="card-title">Animation</p>
+          <p class="card-desc" hidden>Mission St Medics motion design</p>
+        </div>
+        <div class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.5">
+            <line x1="2" y1="7" x2="12" y2="7"/>
+            <polyline points="7,2 12,7 7,12"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 6: Graphic -->
+      <div class="card reveal reveal-delay-2" data-category="graphic"
+        data-overview="A full design campaign created to raise awareness and encourage affirming foster placements for LGBTQ+ youth in foster care. The suite included a program brief, brochure, flyer, info card, bookmark, banner, and postcard; all developed in close collaboration with a copywriter, supervisor, and program director."
+        data-role="Graphic Designer"
+        data-tools="Illustrator, Photoshop, InDesign"
+        data-outcome="Delivered a cohesive, inclusive visual identity across print and digital materials that amplified NYAP's mission, centered the voices of LGBTQ+ youth.">
+        <div class="card-bg"></div>
+        <div class="card-shape">
+          <img src="images/nyap.png" alt="Project preview" class="card-img" />
+        </div>
+        <div class="card-info">
+          <p class="card-title">Graphic Design</p>
+          <p class="card-desc" hidden>NYAP LGBTQ+ Foster Care Campaign Design</p>
+        </div>
+        <div class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.5">
+            <line x1="2" y1="7" x2="12" y2="7"/>
+            <polyline points="7,2 12,7 7,12"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 7: Graphic -->
+      <div class="card reveal reveal-delay-2" data-category="graphic"
+        data-overview="A series of social media posts designed for Maxtools to strengthen brand presence and drive engagement. Each post was tailored to the brand's visual identity, maintaining consistent colors, typography, and messaging across all content."
+        data-role="Brand Designer"
+        data-tools="Illustrator, Photoshop"
+        data-outcome="Delivered a cohesive set of on-brand social media assets that gave Maxtools a polished, recognizable presence across platforms.">
+        <div class="card-bg"></div>
+        <div class="card-shape">
+          <img src="images/maxtools.png" alt="Project preview" class="card-img" />
+        </div>
+        <div class="card-info">
+          <p class="card-title">Graphic Design</p>
+          <p class="card-desc" hidden>Maxtools Social Media Design</p>
+        </div>
+        <div class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.5">
+            <line x1="2" y1="7" x2="12" y2="7"/>
+            <polyline points="7,2 12,7 7,12"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 8: AI Chatbot -->
+      <div class="card reveal reveal-delay-3" data-category="web"
+        data-overview="Designed and developed an AI-powered chatbot aimed at connecting low-income Oakland residents with nearby free food resources in real time. The tool addresses the fragmentation of food access information by allowing users to simply ask and instantly receive hyper local results, from food pantries and community fridges to neighbor based food sharing. The project was rooted in original research and hypothesis testing around mutual aid and food insecurity."
+        data-role="UI/UX Designer & Developer"
+        data-tools="OpenAI API, Vercel, GitHub"
+        data-outcome="A fully functional, deployed chatbot that reduces the time and friction low-income residents face when searching for free food, making access feel less like charity and more like neighbors helping neighbors."
+        data-link="https://oaktownfed.netlify.app/">
+        <div class="card-bg"></div>
+        <div class="card-shape">
+          <img src="images/TownFed.png" alt="Project preview" class="card-img" />
+        </div>
+        <div class="card-info">
+          <p class="card-title">AI Chatbot</p>
+          <p class="card-desc" hidden></p>
+        </div>
+        <div class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.5">
+            <line x1="2" y1="7" x2="12" y2="7"/>
+            <polyline points="7,2 12,7 7,12"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES / ABOUT -->
+  <section id="services">
+    <div class="services-inner">
+      <div class="services-left reveal">
+        <p class="services-tag">About</p>
+        <h2 class="services-title">Daisy</h2>
+        <p class="services-desc">I believe great design starts with understanding. I immerse myself in a client's mission, values, and audience to see through their lens. For me, design goes beyond aesthetics—it's about empathy, clarity, and connection. I enjoy turning complex ideas into purposeful designs that connect brands with people.</p>
+
+        <div class="about-extra reveal reveal-delay-3">
+          <div class="about-extra-block">
+            <p class="about-extra-label">Education</p>
+            <div class="about-tags">
+              <span class="about-tag">B.S. Graphic Design</span>
+              <span class="about-tag">Web Design Certificate</span>
+              <span class="about-tag">Motion Graphics Certificate</span>
+            </div>
+          </div>
+          <div class="about-extra-block">
+            <p class="about-extra-label">Skills &amp; Tools</p>
+            <div class="about-tags">
+              <span class="about-tag">Illustrator</span>
+              <span class="about-tag">Photoshop</span>
+              <span class="about-tag">After Effects</span>
+              <span class="about-tag">Premiere Pro</span>
+              <span class="about-tag">InDesign</span>
+              <span class="about-tag">Lightroom</span>
+              <span class="about-tag">Procreate</span>
+              <span class="about-tag">Web Development</span>
+              <span class="about-tag">Print &amp; Layout Design</span>
+              <span class="about-tag">Illustration</span>
+              <span class="about-tag">Painting</span>
+              <span class="about-tag">Analog Photography</span>
+            </div>
+          </div>
+          <div class="about-stats">
+            <div class="about-stat">
+              <span class="about-stat-num">7+</span>
+              <span class="about-stat-desc">Years Experience</span>
+            </div>
+            <div class="about-stat">
+              <span class="about-stat-num">300+</span>
+              <span class="about-stat-desc">Projects Completed</span>
+            </div>
+            <div class="about-stat">
+              <span class="about-stat-num">3</span>
+              <span class="about-stat-desc">Certificates &amp; Degrees</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="services-grid reveal reveal-delay-2">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="34" height="34" rx="1"/>
+              <circle cx="20" cy="20" r="8"/>
+              <line x1="3" y1="20" x2="12" y2="20"/>
+              <line x1="28" y1="20" x2="37" y2="20"/>
+              <line x1="20" y1="3" x2="20" y2="12"/>
+              <line x1="20" y1="28" x2="20" y2="37"/>
+            </svg>
+          </div>
+          <p class="service-name">Graphic<br>Design</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="8" width="34" height="24" rx="1"/>
+              <polygon points="15,14 28,20 15,26" fill="rgba(255,255,255,.12)" stroke="white" stroke-width="1"/>
+            </svg>
+          </div>
+          <p class="service-name">Motion<br>Graphics</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="6" width="34" height="28" rx="2"/>
+              <line x1="3" y1="14" x2="37" y2="14"/>
+              <circle cx="9" cy="10" r="1.5" fill="white" opacity=".6" stroke="none"/>
+              <circle cx="15" cy="10" r="1.5" fill="white" opacity=".4" stroke="none"/>
+              <circle cx="21" cy="10" r="1.5" fill="white" opacity=".2" stroke="none"/>
+              <rect x="10" y="20" width="20" height="8" rx="1"/>
+            </svg>
+          </div>
+          <p class="service-name">Web<br>Design</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 4 L36 32 L4 32 Z"/>
+              <circle cx="20" cy="20" r="5"/>
+            </svg>
+          </div>
+          <p class="service-name">Branding</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="8" width="20" height="24" rx="1"/>
+              <rect x="28" y="12" width="9" height="16" rx="1"/>
+              <line x1="8" y1="16" x2="20" y2="16" stroke-width=".7"/>
+              <line x1="8" y1="20" x2="18" y2="20" stroke-width=".7"/>
+              <line x1="8" y1="24" x2="16" y2="24" stroke-width=".7"/>
+            </svg>
+          </div>
+          <p class="service-name">UI / UX</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 5 C13 5 8 10 8 16 C8 20 9.5 23.5 13 25.5 L13 33 L27 33 L27 25.5 C30.5 23.5 32 20 32 16 C32 10 27 5 20 5 Z" stroke-width="1.3"/>
+              <line x1="20" y1="7" x2="20" y2="33" stroke-width=".6" stroke-dasharray="2 1.5"/>
+              <circle cx="13" cy="13" r="1.4" fill="white" stroke="none"/>
+              <circle cx="10.5" cy="19" r="1.4" fill="white" stroke="none"/>
+              <circle cx="14" cy="26" r="1.4" fill="white" stroke="none"/>
+              <circle cx="27" cy="13" r="1.4" fill="white" stroke="none"/>
+              <circle cx="29.5" cy="19" r="1.4" fill="white" stroke="none"/>
+              <circle cx="26" cy="26" r="1.4" fill="white" stroke="none"/>
+              <line x1="13" y1="13" x2="20" y2="16" stroke-width=".6"/>
+              <line x1="10.5" y1="19" x2="20" y2="19" stroke-width=".6"/>
+              <line x1="14" y1="26" x2="20" y2="23" stroke-width=".6"/>
+              <line x1="27" y1="13" x2="20" y2="16" stroke-width=".6"/>
+              <line x1="29.5" y1="19" x2="20" y2="19" stroke-width=".6"/>
+              <line x1="26" y1="26" x2="20" y2="23" stroke-width=".6"/>
+            </svg>
+          </div>
+          <p class="service-name">AI Chatbot Deployment</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-logo">
+      <img src="images/daisy diaz.png" alt="logo" class="logo-img"/>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:daisyangelicadiaz@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/daisydesigns/">LinkedIn</a>
+    </div>
+    <div class="footer-available">
+      <span class="available-dot"></span>
+      <span class="available-text">Available for work</span>
+    </div>
+    <p class="footer-copy">© 2026 Daisy Diaz. All rights reserved.</p>
+  </footer>
+
+  <!-- CAROUSEL MODAL -->
+  <div class="carousel-overlay" id="carouselOverlay">
+    <button class="carousel-close" id="carouselClose">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="white" stroke-width="1.5">
+        <line x1="2" y1="2" x2="16" y2="16"/><line x1="16" y1="2" x2="2" y2="16"/>
+      </svg>
+    </button>
+    <div class="carousel-layout">
+      <div class="carousel-left">
+        <button class="carousel-nav prev" id="carouselPrev">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="white" stroke-width="1.5">
+            <line x1="14" y1="9" x2="4" y2="9"/><polyline points="8,4 3,9 8,14"/>
+          </svg>
+        </button>
+        <div class="carousel-track-wrap">
+          <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+        <button class="carousel-nav next" id="carouselNext">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="white" stroke-width="1.5">
+            <line x1="4" y1="9" x2="14" y2="9"/><polyline points="10,4 15,9 10,14"/>
+          </svg>
+        </button>
+        <div class="carousel-dots-wrap">
+          <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+      </div>
+      <div class="carousel-right">
+        <p class="carousel-label">Project</p>
+        <h3 class="carousel-title" id="carouselTitle"></h3>
+        <a class="carousel-link" id="carouselLink" target="_blank" rel="noopener noreferrer" hidden>
+          Visit Live Site
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="2" y1="7" x2="12" y2="7"/>
+            <polyline points="7,2 12,7 7,12"/>
+          </svg>
+        </a>
+        <p class="carousel-desc" id="carouselDesc"></p>
+        <div class="carousel-meta" id="carouselMeta"></div>
+        <div class="carousel-study" id="carouselStudy">
+          <div class="carousel-study-block" id="studyOverview"></div>
+          <div class="carousel-study-block" id="studyRole"></div>
+          <div class="carousel-study-block" id="studyTools"></div>
+          <div class="carousel-study-block" id="studyOutcome"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRAIN SPOTLIGHT EFFECT -->
+  <script>
+    (function() {
+      const canvas = document.getElementById('grainCanvas');
+      const ctx = canvas.getContext('2d');
+      let mouseX = -999, mouseY = -999;
+      let smoothX = 0, smoothY = 0;
+      let hasEntered = false;
+      let frame = 0;
+
+      function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        smoothX = canvas.width / 2;
+        smoothY = canvas.height / 2;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const hero = document.getElementById('home');
+      hero.addEventListener('mousemove', e => {
+        const rect = hero.getBoundingClientRect();
+        mouseX = e.clientX - rect.left;
+        mouseY = e.clientY - rect.top;
+        hasEntered = true;
+      });
+      hero.addEventListener('mouseleave', () => {
+        hasEntered = false;
+      });
+
+      const redGlow = document.getElementById('redGlow');
+
+      function draw() {
+        frame++;
+        if (hasEntered) {
+          smoothX += (mouseX - smoothX) * 0.1;
+          smoothY += (mouseY - smoothY) * 0.1;
+        }
+        if (hasEntered) {
+          redGlow.style.background = `radial-gradient(circle 420px at ${smoothX}px ${smoothY}px, rgba(232,180,216,0.22) 0%, transparent 70%)`;
+        } else {
+          redGlow.style.background = 'none';
+        }
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(8, 8, 8, 0.96)';
+        ctx.fillRect(0, 0, w, h);
+        if (!hasEntered) {
+          requestAnimationFrame(draw);
+          return;
+        }
+        const radius = Math.min(w, h) * 0.32;
+        const spot = ctx.createRadialGradient(smoothX, smoothY, 0, smoothX, smoothY, radius);
+        spot.addColorStop(0,   'rgba(0,0,0,1)');
+        spot.addColorStop(0.5, 'rgba(0,0,0,0.85)');
+        spot.addColorStop(1,   'rgba(0,0,0,0)');
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = spot;
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalCompositeOperation = 'source-over';
+        const grainData = ctx.createImageData(w, h);
+        const d = grainData.data;
+        const grainR = radius * 0.85;
+        for (let i = 0; i < d.length; i += 4) {
+          const px = (i / 4) % w;
+          const py = Math.floor((i / 4) / w);
+          const dx = px - smoothX;
+          const dy = py - smoothY;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist > grainR) continue;
+          const falloff = 1 - dist / grainR;
+          if (Math.random() > 0.4) {
+            const v = Math.random() * 55 * falloff;
+            d[i] = d[i+1] = d[i+2] = v;
+            d[i+3] = v * 3 * falloff;
+          }
+        }
+        ctx.putImageData(grainData, 0, 0);
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

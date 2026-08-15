@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Daisy Diaz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── CONTACT PAGE SPECIFIC ── */
+    .contact-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 140px 52px 100px;
+      position: relative;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+
+    #contactGlow {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #contactCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .contact-inner {
+      max-width: 900px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .25em;
+      color: #e8b4d8;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp .6s ease forwards .1s;
+    }
+
+    .contact-title {
+      font-family: var(--font-display);
+      font-size: clamp(64px, 10vw, 130px);
+      line-height: .92;
+      letter-spacing: .02em;
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp .7s ease forwards .2s;
+    }
+
+    .contact-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--mid);
+      margin-bottom: 60px;
+      opacity: 0;
+      animation: fadeUp .5s ease forwards .3s;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .contact-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      text-decoration: none;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      cursor: none;
+    }
+
+    .contact-link-row:nth-child(1) { animation: fadeUp .6s ease forwards .4s; }
+    .contact-link-row:nth-child(2) { animation: fadeUp .6s ease forwards .55s; }
+
+    .contact-link-row::before {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 1px;
+      background: #e8b4d8;
+      transition: width .4s ease;
+    }
+    .contact-link-row:hover::before { width: 100%; }
+
+    .contact-link-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-link-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: #e8b4d8;
+    }
+
+    .contact-link-value {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3.5vw, 42px);
+      letter-spacing: .04em;
+      transition: color .3s ease;
+    }
+    .contact-link-row:hover .contact-link-value {
+      color: rgba(240,238,234,.7);
+    }
+
+    .contact-link-arrow {
+      width: 48px; height: 48px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .3s, border-color .3s, transform .3s;
+      flex-shrink: 0;
+    }
+    .contact-link-row:hover .contact-link-arrow {
+      background: #e8b4d8;
+      border-color: #e8b4d8;
+      transform: rotate(45deg);
+    }
+
+    .contact-footer-note {
+      margin-top: 60px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .2em;
+      color: rgba(240,238,234,.25);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp .6s ease forwards .7s;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* back link */
+    .back-link {
+      position: fixed;
+      bottom: 40px;
+      left: 52px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(240,238,234,.35);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color .3s;
+      z-index: 100;
+      cursor: none;
+    }
+    .back-link:hover { color: var(--white); }
+    .back-link svg { transition: transform .3s; }
+    .back-link:hover svg { transform: translateX(-4px); }
+
+    @media (max-width: 600px) {
+      .contact-section { padding: 120px 28px 80px; }
+      .back-link { left: 28px; bottom: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+  <div id="contactGlow"></div>
+  <canvas id="contactCanvas"></canvas>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="index.html" class="logo">
+      <img src="images/daisy diaz.png" alt="logo" class="logo-img"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#services">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contactPage">
+    <div class="contact-inner">
+
+      <p class="contact-tag">Get in touch</p>
+      <h1 class="contact-title">Let's<br>Work<br>Together.</h1>
+      <div class="contact-divider"></div>
+
+      <div class="contact-links">
+
+        <a href="mailto:daisyangelicadiaz@gmail.com" class="contact-link-row">
+          <div class="contact-link-left">
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-value">daisyangelicadiaz@gmail.com</span>
+          </div>
+          <div class="contact-link-arrow">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5">
+              <line x1="2" y1="14" x2="14" y2="2"/>
+              <polyline points="6,2 14,2 14,10"/>
+            </svg>
+          </div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/daisydesigns/" target="_blank" class="contact-link-row">
+          <div class="contact-link-left">
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-value">linkedin.com/in/daisydesigns</span>
+          </div>
+          <div class="contact-link-arrow">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5">
+              <line x1="2" y1="14" x2="14" y2="2"/>
+              <polyline points="6,2 14,2 14,10"/>
+            </svg>
+          </div>
+        </a>
+
+      </div>
+
+      <p class="contact-footer-note">Based in the US &mdash; Available for freelance &amp; full-time work</p>
+
+    </div>
+  </section>
+
+  <a href="index.html" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+      <line x1="12" y1="7" x2="2" y2="7"/>
+      <polyline points="6,2 1,7 6,12"/>
+    </svg>
+    Back to portfolio
+  </a>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="images/daisy diaz.png" alt="logo" class="logo-img"/>
+    </div>
+
+    <div class="footer-links">
+      <a href="mailto:daisyangelicadiaz@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/daisydesigns/">LinkedIn</a>
+    </div>
+
+    <div class="footer-available">
+      <span class="available-dot"></span>
+      <span class="available-text">Available for work</span>
+    </div>
+
+    <p class="footer-copy">© 2026 Daisy Diaz. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-grow'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-grow'));
+    });
+
+    // Nav scroll
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Spotlight + grain (exact match from index.html)
+    (function() {
+      const canvas = document.getElementById('contactCanvas');
+      const ctx = canvas.getContext('2d');
+      let mouseX = -999, mouseY = -999;
+      let smoothX = 0, smoothY = 0;
+      let hasEntered = false;
+      let frame = 0;
+
+      function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        smoothX = canvas.width / 2;
+        smoothY = canvas.height / 2;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const section = document.getElementById('contactPage');
+      section.addEventListener('mousemove', e => {
+        const rect = section.getBoundingClientRect();
+        mouseX = e.clientX - rect.left;
+        mouseY = e.clientY - rect.top;
+        hasEntered = true;
+      });
+      section.addEventListener('mouseleave', () => {
+        hasEntered = false;
+      });
+
+      const glow = document.getElementById('contactGlow');
+
+      function draw() {
+        frame++;
+
+        if (hasEntered) {
+          smoothX += (mouseX - smoothX) * 0.1;
+          smoothY += (mouseY - smoothY) * 0.1;
+        }
+
+        if (hasEntered) {
+          glow.style.background = `radial-gradient(circle 420px at ${smoothX}px ${smoothY}px, rgba(232,180,216,0.22) 0%, transparent 70%)`;
+        } else {
+          glow.style.background = 'none';
+        }
+
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(8, 8, 8, 0.96)';
+        ctx.fillRect(0, 0, w, h);
+
+        if (!hasEntered) {
+          requestAnimationFrame(draw);
+          return;
+        }
+
+        const radius = Math.min(w, h) * 0.32;
+        const spot = ctx.createRadialGradient(smoothX, smoothY, 0, smoothX, smoothY, radius);
+        spot.addColorStop(0,   'rgba(0,0,0,1)');
+        spot.addColorStop(0.5, 'rgba(0,0,0,0.85)');
+        spot.addColorStop(1,   'rgba(0,0,0,0)');
+
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = spot;
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalCompositeOperation = 'source-over';
+
+        const grainData = ctx.createImageData(w, h);
+        const d = grainData.data;
+        const grainR = radius * 0.85;
+
+        for (let i = 0; i < d.length; i += 4) {
+          const px = (i / 4) % w;
+          const py = Math.floor((i / 4) / w);
+          const dx = px - smoothX;
+          const dy = py - smoothY;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist > grainR) continue;
+          const falloff = 1 - dist / grainR;
+          if (Math.random() > 0.4) {
+            const v = Math.random() * 55 * falloff;
+            d[i] = d[i+1] = d[i+2] = v;
+            d[i+3] = v * 3 * falloff;
+          }
+        }
+        ctx.putImageData(grainData, 0, 0);
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    })();
+  </script>
+
+</body>
+</html>
