@@ -408,11 +408,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 1;
-      transform: translateY(0);
+      opacity: 0;
+      transform: translateY(6px);
       transition: opacity .3s, transform .3s, border-color .3s, background .3s;
     }
-    .card:hover .card-arrow { border-color: rgba(255,255,255,.7); background: rgba(0,0,0,.35); }
+    .card:hover .card-arrow { opacity: 1; transform: translateY(0); border-color: rgba(255,255,255,.7); background: rgba(0,0,0,.35); }
 
     /* ── SERVICES ── */
     #services {
