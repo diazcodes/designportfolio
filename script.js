@@ -212,8 +212,8 @@ function goTo(index, animate = true) {
   descEl.textContent = slides[current].desc;
 
   // pause all videos, play the current one
-  track.querySelectorAll('video').forEach((vid, i) => {
-    if (i === current) {
+  track.querySelectorAll('video').forEach(vid => {
+    if (vid.parentElement === track.children[current]) {
       vid.play().catch(() => {});
     } else {
       vid.pause();
